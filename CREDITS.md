@@ -1,6 +1,6 @@
 # Credits
 
-Night Desk is a personal fan project. It is not affiliated with or endorsed by Marvel, Disney, or anyone named below.
+tva-screensave is a personal fan project. It is not affiliated with or endorsed by Marvel, Disney, or anyone named below.
 
 ## In this repository
 
@@ -9,7 +9,7 @@ Night Desk is a personal fan project. It is not affiliated with or endorsed by M
 | VT323 font, and the outline digits and thinner cut derived from it | The VT323 Project Authors | [SIL Open Font License 1.1](third_party/VT323-OFL.txt) |
 | Gradle wrapper | Gradle | Apache License 2.0 |
 
-The design, icon and preview were made for this project.
+The design, icon and pictures were made for this project.
 
 ## Used to build and test it
 

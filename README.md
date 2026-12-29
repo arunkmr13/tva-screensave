@@ -1,65 +1,103 @@
-<img src="docs/icon.png" width="112" alt="Night Desk icon: a dark cassette on amber">
+<div align="center">
 
-# Night Desk for the phone
+<img src="docs/images/icon.png" width="112" alt="App icon: a dark cassette on amber">
 
-An Android screen saver for charging, in the style of a night-shift terminal. It has its own layout for upright and sideways, and goes with a watch face of the same name.
+# tva-screensave
 
-<img src="docs/preview.png" width="280" alt="The time in a box above two tape reels, with a ring of small lamps round the edge">
+**A retro-terminal charging screen for Android, for phones on the night shift.**
 
-- **Plugging in:** a flickering wake-up, then the level counts up and an "approved" stamp lands
-- **Charging:** the clock, battery level, charging power, current and temperature, tape winding from one reel to the other, and 96 small lamps round the edge as the gauge
-- **On the hour:** the wake-up and the "hour filed" stamp
-- **Full:** "return to duty", then only outlined numbers and a few dim lamps after a minute
-- **At night, 11 pm to 6 am:** the same dim view, a minute after plugging in
-- **At 15% or below:** everything turns red
+[![Build](https://github.com/arunkmr13/tva-screensave/actions/workflows/build.yml/badge.svg)](https://github.com/arunkmr13/tva-screensave/actions/workflows/build.yml)
+![Android 13+](https://img.shields.io/badge/Android-13%2B-3DDC84?logo=android&logoColor=white)
+![Java, no libraries](https://img.shields.io/badge/Java-no%20libraries-a8621f)
+![Version 0.12.0](https://img.shields.io/badge/version-0.12.0-ffb454)
 
-The clock sits in a box, with the day's file number. You can add your own mark at the bottom: choose a PNG with a clear background, and it takes the colour of the display. No mark is included.
+[Features](#features) · [Colours](#colours) · [Build and install](#build-and-install) · [Make it yours](#make-it-yours) · [Design notes](docs/architecture.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md)
 
-The display is amber. **Ice blue instead of amber** in the app's settings changes everything except the guest pictures, which keep their own colours.
+<img src="docs/images/hero.png" alt="The charging screen on three phones: in ice blue, in amber, and resting on black">
 
-Two more things are yours to add in the app: lines that take turns by the hour, and guests, which are pictures that take turns to visit for 9 seconds with a welcome when the screen saver starts.
+</div>
 
-New notifications show for 8 seconds too, brought by a guest if you have added any, and the line under the date counts the ones waiting. Android asks you to allow this first: tap **Allow notification access** in the app. The app has no internet permission and saves nothing. Silent notifications and those held back by Do Not Disturb are left out, and at night only the count shows. While the phone is locked, private messages follow your lock screen's setting.
+> **Status: version 0.12.0, 29 December 2026.** Runs on a Pixel 10 and a Motorola G32. On the phone, the app is called **Night Desk**.
 
-The dim view can also come on by day: set **Rest by day after** in the app. The power shown is what goes into the battery, which is less than the charger gives. On a phone with an LCD screen, also turn on **Turn the screen down while resting**, because LCDs glow even where the picture is black.
+## Features
 
-You can also show your own images or videos instead. No artwork for that is included.
+| | |
+|---|---|
+| **Tape reels** | Tape winds from one reel to the other as the battery fills |
+| **Edge lamps** | 96 lamps round the screen show the charge. They follow its corners and keep clear of the camera |
+| **Charging details** | Battery level, time to full, power, current and temperature |
+| **Shift schedule** | The status changes through the day, from "clocking in" to "skeleton crew" |
+| **File number** | A new one each day, made from the day of the year |
+| **Stamps** | "APPROVED" when you plug in, "HOUR FILED" on the hour and "RETURN TO DUTY" at 100% |
+| **Wake-up flicker** | The picture snaps open and rolls into place |
+| **Notifications** | Optional. Each new one shows for 8 seconds, and a line counts the ones waiting |
+| **Rest mode** | Outlined numbers on black at night, and a minute after the battery is full |
+| **Low battery alert** | Everything turns red at 15% or below |
+| **Both ways up** | Its own layout for upright and sideways |
 
-## Install
-You need Android 13 or later, and a phone connected with USB or Wi-Fi debugging.
+<div align="center"><img src="docs/images/states.png" alt="The approved, hour filed and return to duty stamps, and the low battery alert"></div>
+
+## Colours
+
+Amber is the default. Turn on **Ice blue instead of amber** in the app to change everything except your guest pictures, which keep their own colours.
+
+<div align="center"><img src="docs/images/colours.png" alt="The sideways layout in amber and in ice blue"></div>
+
+Pictures are drawn from the design demo with sample values, so small details may differ on a phone.
+
+## Build and install
+
+You need Android Studio, and a phone with Android 13 or later connected with USB or Wi-Fi debugging.
 
 ```
+git clone https://github.com/arunkmr13/tva-screensave.git
+cd tva-screensave
 ./gradlew :app:installDebug
 ```
 
-If more than one device is connected, set `ANDROID_SERIAL` to the phone first. Android only updates an app that was signed with the same key, so install updates from the same computer.
+If more than one device is connected, set `ANDROID_SERIAL` to the phone first. Then, on the phone:
 
-1. Open **Night Desk** and tap **Open Android's screen saver settings** and choose **Night Desk**.
+1. Open **Night Desk**, tap **Open Android's screen saver settings** and choose **Night Desk**.
 2. Set **When to show** to **While charging**.
 
-## Your own images and videos
+Android only updates an app that was signed with the same key, so install updates from the same computer.
 
-Turn on **Use my own pictures**, add them, and drag the text into place.
+## Make it yours
 
-| | Size in pixels |
+Everything here is optional, and set in the app. No artwork, mark or lines are included.
+
+| Setting | What it does |
 |---|---|
-| Upright | 1080 × 2424 |
-| Sideways | 2424 × 1080 |
+| **Mark** | A PNG with a clear background, shown at the bottom in the colour of the display |
+| **Lines** | Short texts that take turns by the hour |
+| **Guests** | Pictures that take turns to visit for 9 seconds with a welcome, and bring your notifications |
+| **Rest by day after** | Brings on rest mode during the day too |
+| **Turn the screen down while resting** | For LCD screens, which glow even where the picture is black |
+| **Use my own pictures** | Shows your images or videos in place of the charging screen. See [the guide](docs/own-pictures.md) |
 
-- Images: PNG, JPEG or WebP. Animated files show as a still picture.
-- Videos: MP4 (H.264), 30 frames a second. They loop without sound. 10 to 30 seconds is plenty, and it looks smoothest when the last frame matches the first.
-- Other sizes work, and are cropped to fill the screen.
-- If you add pictures for only one way up, they are turned to fill the screen the other way too. Android keeps a phone that lies flat upright, so sideways pictures still show there.
-- Each image has a starting battery level. It stays up until the next image's level is reached.
-- Leave out any clock or battery numbers, since the app draws those.
-- Keep important details about 40 pixels away from the edges, because the picture drifts slightly to protect the screen.
-- An optional plug-in picture shows when the screen saver starts, or when you plug in while it is showing. An image stays for 4 seconds, and a video plays once, up to 15 seconds. The live text is hidden meanwhile, unless you turn on **Show the text over it**.
-- Video uses more power than a still image, so the phone may charge a little slower and get warmer.
+## Privacy
+
+- The app has no internet permission.
+- It reads notifications only if you allow it, and never saves them. Silent ones and those held back by Do Not Disturb are left out.
+- While the phone is locked, private messages follow your lock screen's setting.
 
 ## Good to know
-- Android works out the time to full, and may need a few minutes on the charger first. Until then it says "Charging".
+
+- Android works out the time to full, and may need a few minutes on the charger first.
+- The power shown is what goes into the battery, which is less than the charger gives.
+- The picture drifts slightly to protect the screen.
 - A touch closes the screen saver.
+
+## Project files
+
+| Path | What it holds |
+|---|---|
+| `app/src/main/` | The screen saver and its settings page |
+| `app/src/test/` | Tests that run without a phone |
+| `tools/make_light_font.py` | Makes the thinner cut of the font |
+| `docs/architecture.md` | How the app is put together |
+| `docs/own-pictures.md` | Sizes and formats for your own images and videos |
 
 ## Credits
 
-See [CREDITS.md](CREDITS.md) for the font, the tools, and the artists whose pictures are used on the owner's phone.
+The font, tools and artists are listed in [CREDITS.md](CREDITS.md). This is a personal fan project, not affiliated with or endorsed by Marvel or Disney.

@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NightDeskPhone"
+rootProject.name = "tva-screensave"
 include(":app")

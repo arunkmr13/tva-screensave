@@ -33,7 +33,7 @@ jobs:
       # Signed with a key made for this run only. Sign it with your own key to install it.
       - uses: actions/upload-artifact@v4
         with:
-          name: night-desk-phone-debug
+          name: tva-screensave-debug
           path: app/build/outputs/apk/debug/*.apk
       - uses: actions/upload-artifact@v4
         if: always()
