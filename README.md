@@ -15,6 +15,8 @@ An Android screen saver for charging, in the style of a night-shift terminal. It
 
 The clock sits in a box, with the day's file number. You can add your own mark at the bottom: choose a PNG with a clear background, and it takes the colour of the display. No mark is included.
 
+The display is amber. **Ice blue instead of amber** in the app's settings changes everything except the guest pictures, which keep their own colours.
+
 Two more things are yours to add in the app: lines that take turns by the hour, and guests, which are pictures that take turns to visit for 9 seconds with a welcome when the screen saver starts.
 
 New notifications show for 8 seconds too, brought by a guest if you have added any, and the line under the date counts the ones waiting. Android asks you to allow this first: tap **Allow notification access** in the app. The app has no internet permission and saves nothing. Silent notifications and those held back by Do Not Disturb are left out, and at night only the count shows. While the phone is locked, private messages follow your lock screen's setting.

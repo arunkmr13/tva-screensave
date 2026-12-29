@@ -409,6 +409,49 @@ public class ChargeScreenTest {
     }
 
     @Test
+    public void iceTurnsTheDisplayBlueButNotTheGuest() throws Exception {
+        Config c = new Config();
+        assertEquals(Config.AMBER, Config.fromJson(c.toJson()).colour);
+        c.colour = Config.ICE;
+        assertEquals(Config.ICE, Config.fromJson(c.toJson()).colour);
+        c.save(RuntimeEnvironment.getApplication());
+        Desk desk = new Desk(RuntimeEnvironment.getApplication().getAssets());
+        desk.colour(Config.ICE);
+        Desk.State s = new Desk.State();
+        s.date = "tue 29 dec";
+        s.clock = "10:39";
+        s.level = 64;
+        s.shift = s.file = s.plug = s.left = s.power = s.waiting = s.words = "test";
+        for (boolean rest : new boolean[] {false, true}) {
+            s.rest = rest;
+            Bitmap b = Bitmap.createBitmap(1080, 2400, Bitmap.Config.ARGB_8888);
+            desk.draw(new Canvas(b), 1080, 2400, s);
+            assertEquals("no warm colour left", 0, warm(b));
+            assertTrue("something is lit", hasOther(b, b.getPixel(1, 1)));
+        }
+        s.rest = false;
+        s.guest = Bitmap.createBitmap(300, 300, Bitmap.Config.ARGB_8888);
+        s.guest.eraseColor(0xFFFF8800);
+        Bitmap b = Bitmap.createBitmap(1080, 2400, Bitmap.Config.ARGB_8888);
+        desk.guest(new Canvas(b), 1080, 2400, s, "welcome", "test", java.util.List.of("hello"), 3000, 9000);
+        assertTrue("the guest keeps its colours", warm(b) > 1000);
+        Activity p = Robolectric.buildActivity(PreviewActivity.class).setup().get();
+        settle(5000);
+        draw(p);
+        snap(p, "live-ice");
+        p.finish();
+    }
+
+    static int warm(Bitmap b) {
+        int n = 0;
+        for (int y = 0; y < b.getHeight(); y += 2) for (int x = 0; x < b.getWidth(); x += 2) {
+            int at = b.getPixel(x, y);
+            if (Color.red(at) > Color.blue(at) + 8) n++;
+        }
+        return n;
+    }
+
+    @Test
     public void mainLampsStandOut() throws Exception {
         RuntimeEnvironment.getApplication().sendStickyBroadcast(battery(64, BatteryManager.BATTERY_STATUS_CHARGING));
         Activity p = Robolectric.buildActivity(PreviewActivity.class).setup().get();

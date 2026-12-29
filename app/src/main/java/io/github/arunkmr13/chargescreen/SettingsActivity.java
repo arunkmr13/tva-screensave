@@ -208,6 +208,12 @@ public final class SettingsActivity extends Activity {
         sample.setVisibility(config.live ? View.VISIBLE : View.GONE);
         mark.setVisibility(config.live ? View.VISIBLE : View.GONE);
         mark.removeAllViews();
+        mark.addView(heading("Colours"));
+        mark.addView(toggle("Ice blue instead of amber", Config.ICE.equals(config.colour), on -> {
+            config.colour = on ? Config.ICE : Config.AMBER;
+            sample.invalidate();
+        }));
+        mark.addView(note("Guest pictures keep their own colours, and a low battery is always red."));
         mark.addView(heading("Notifications"));
         mark.addView(note("A guest brings each new notification for 8 seconds, and the line under the date counts the ones waiting. Silent notifications and those held back by Do Not Disturb are left out. At night only the count shows. While the phone is locked, private messages follow your lock screen's setting."));
         if (!MemoService.allowed(this)) {

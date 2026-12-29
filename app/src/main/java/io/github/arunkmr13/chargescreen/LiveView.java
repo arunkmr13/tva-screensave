@@ -318,6 +318,7 @@ final class LiveView extends View implements MemoService.Watcher {
         float[] drift = still ? new float[2] : Renderer.shift(System.currentTimeMillis(), w, h);
         state.driftX = drift[0];
         state.driftY = drift[1];
+        desk.colour(config.colour);
         desk.draw(c, w, h, state);
         c.save();
         c.translate(drift[0], drift[1]);

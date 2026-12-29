@@ -30,12 +30,36 @@ final class Desk {
     static final float MAIN_LAMP = .01f;
     static final float LAMP = .0042f;
 
-    private static final int BACK = 0xFF0F0804;
-    private static final int TEXT = 0xFFFFB454;
-    private static final int PALE = 0xFFFFE3B0;
-    private static final int LINE = 0xFFA8621F;
-    private static final int PANE = 0xFF25160A;
-    private static final int INK = 0xFF1A0F07;
+    /** The colours of the display. Visiting pictures keep their own, and a low battery is always red. */
+    private static final class Hue {
+        final int back;
+        final int pane;
+        final int ink;
+        final int line;
+        final int text;
+        final int pale;
+        /** While resting: the numbers, the small words with the lamps, and the mark. */
+        final int restBig;
+        final int restText;
+        final int restMark;
+
+        Hue(int back, int pane, int ink, int line, int text, int pale, int restBig, int restText, int restMark) {
+            this.back = back;
+            this.pane = pane;
+            this.ink = ink;
+            this.line = line;
+            this.text = text;
+            this.pale = pale;
+            this.restBig = restBig;
+            this.restText = restText;
+            this.restMark = restMark;
+        }
+    }
+
+    private static final Hue AMBER = new Hue(0xFF0F0804, 0xFF25160A, 0xFF1A0F07, 0xFFA8621F, 0xFFFFB454, 0xFFFFE3B0,
+        0xFFC97A35, 0xFF8A5222, 0xFF4C2C0E);
+    private static final Hue ICE = new Hue(0xFF040F1A, 0xFF0B243A, 0xFF071A2B, 0xFF4583AB, 0xFFB4E3FF, 0xFFEEF9FF,
+        0xFF6FA9CF, 0xFF4A7FA0, 0xFF24485F);
 
     /** Where everything goes. Boxes are left, top, right and bottom. */
     private static final class Layout {
@@ -140,10 +164,16 @@ final class Desk {
     private int lampsBefore;
     private Region lampsCamera;
 
+    private Hue hue = AMBER;
+
     Desk(AssetManager assets) {
         solid = Typeface.createFromAsset(assets, "nightdesk_light.ttf");
         outline = Typeface.createFromAsset(assets, "nightdesk_outline.ttf");
         text.setTextAlign(Paint.Align.CENTER);
+    }
+
+    void colour(String name) {
+        hue = Config.ICE.equals(name) ? ICE : AMBER;
     }
 
     void draw(Canvas c, int w, int h, State s) {
@@ -153,21 +183,21 @@ final class Desk {
         String level = Math.round(s.level) + "%";
         if (s.rest) {
             c.drawColor(Color.BLACK);
-            lamps(c, w, h, s, 0xFF8A5222, 0);
+            lamps(c, w, h, s, hue.restText, 0);
             c.save();
             c.translate(s.driftX, s.driftY);
-            words(c, w, h, at.shift, s.waiting, 0xFF8A5222, solid);
-            words(c, w, h, at.clock, s.clock, 0xFFC97A35, outline);
-            words(c, w, h, at.level, level, 0xFFC97A35, outline);
-            words(c, w, h, at.left, s.left, 0xFF8A5222, solid);
-            mark(c, w, h, at.mark, s.mark, 0xFF4C2C0E);
+            words(c, w, h, at.shift, s.waiting, hue.restText, solid);
+            words(c, w, h, at.clock, s.clock, hue.restBig, outline);
+            words(c, w, h, at.level, level, hue.restBig, outline);
+            words(c, w, h, at.left, s.left, hue.restText, solid);
+            mark(c, w, h, at.mark, s.mark, hue.restMark);
             c.restore();
             return;
         }
-        int plain = s.low ? 0xFFFF7A6B : TEXT;
-        int big = s.low ? 0xFFFFE0DA : PALE;
-        int line = s.low ? 0xFFB8382F : LINE;
-        c.drawColor(BACK);
+        int plain = s.low ? 0xFFFF7A6B : hue.text;
+        int big = s.low ? 0xFFFFE0DA : hue.pale;
+        int line = s.low ? 0xFFB8382F : hue.line;
+        c.drawColor(hue.back);
         lamps(c, w, h, s, plain, big);
         c.save();
         c.translate(s.driftX, s.driftY);
@@ -208,7 +238,7 @@ final class Desk {
     private void box(Canvas c, int w, int h, float[] at, String name, String file, int plain, int line) {
         int min = Math.min(w, h);
         float top = at[1] * h;
-        fill(PANE);
+        fill(hue.pane);
         c.drawRoundRect(at[0] * w, top, at[2] * w, at[3] * h, min * .009f, min * .009f, shape);
         stroke(line, min * .0045f);
         c.drawRoundRect(at[0] * w, top, at[2] * w, at[3] * h, min * .009f, min * .009f, shape);
@@ -220,7 +250,7 @@ final class Desk {
 
     private void label(Canvas c, String s, float x, float y, int min, int color) {
         float half = text.measureText(s) / 2 + min * .012f;
-        fill(PANE);
+        fill(hue.pane);
         c.drawRect(x - half, y - min * .01f, x + half, y + min * .01f, shape);
         text.setColor(color);
         c.drawText(s, x, y - (text.ascent() + text.descent()) / 2, text);
@@ -342,7 +372,7 @@ final class Desk {
         Layout at = w > h ? SIDEWAYS : UPRIGHT;
         long edge = Math.min(since, lasts - since);
         // The desk is covered first, so that the two never mix.
-        c.drawColor(BACK & 0xFFFFFF | Math.round(255 * Math.max(0, Math.min(1, edge / 120f))) << 24);
+        c.drawColor(hue.back & 0xFFFFFF | Math.round(255 * Math.max(0, Math.min(1, edge / 120f))) << 24);
         if (edge < 120) return;
         c.saveLayerAlpha(0, 0, w, h, Math.round(255 * Math.min(1, (edge - 120) / 230f)));
         grid(c, w, h);
@@ -359,8 +389,8 @@ final class Desk {
         if (s.guest != null) picture(c, w, h, at.guest, s.guest);
         c.restore();
         if (!said.isEmpty()) {
-            box(c, w, h, at.welcomeBox, name, file, TEXT, LINE);
-            lines(c, w, h, at.welcome, said, PALE, (int) Math.max(0, (since - 700) / 32));
+            box(c, w, h, at.welcomeBox, name, file, hue.text, hue.line);
+            lines(c, w, h, at.welcome, said, hue.pale, (int) Math.max(0, (since - 700) / 32));
         }
         c.restore();
     }
@@ -471,7 +501,7 @@ final class Desk {
             boolean on = i < lit;
             if (s.rest && !(on && large)) continue;
             float r = min * (large ? MAIN_LAMP : LAMP);
-            shape.setColor(on ? plain : LINE & 0xFFFFFF | 0x60000000);
+            shape.setColor(on ? plain : hue.line & 0xFFFFFF | 0x60000000);
             if (on && i == light) {
                 shape.setColor(big);
                 // A main lamp has little room to grow beside the camera.
@@ -528,7 +558,7 @@ final class Desk {
         c.drawCircle(x, 226, r - 5, shape);
         fill(big);
         c.drawCircle(x, 226, 17, shape);
-        fill(PANE);
+        fill(hue.pane);
         for (int i = 0; i < 3; i++) {
             c.drawCircle(x, 216, 4.5f, shape);
             c.rotate(120, x, 226);
@@ -561,15 +591,15 @@ final class Desk {
         c.translate(at[0] * w, at[1] * h);
         c.rotate(-7);
         c.scale(1.8f - .8f * out, 1.8f - .8f * out);
-        fill(TEXT);
+        fill(hue.text);
         shape.setAlpha(alpha);
         c.drawRect(-hw, -hh, hw, hh, shape);
-        stroke(INK, min * .007f);
+        stroke(hue.ink, min * .007f);
         shape.setAlpha(alpha);
         c.drawRect(-hw + in, -hh + in, hw - in, hh - in, shape);
         text.setTypeface(solid);
         text.setTextSize(min * .116f);
-        text.setColor(INK);
+        text.setColor(hue.ink);
         text.setAlpha(alpha);
         c.drawText(s, 0, -(text.ascent() + text.descent()) / 2, text);
         c.restore();
@@ -589,7 +619,7 @@ final class Desk {
         if (since >= WARM_UP) return;
         band(c, w, h, since, 120, 800, .42f, 0xD6000000);
         band(c, w, h, since, 200, 1000, .33f, 0xAD000000);
-        band(c, w, h, since, 80, 900, .011f, PALE);
+        band(c, w, h, since, 80, 900, .011f, hue.pale);
         for (int[] step : WAKE) {
             if (since >= step[2]) continue;
             float open = step[0] / 225f * h / 2;
@@ -601,7 +631,7 @@ final class Desk {
                 c.drawRect(0, h / 2f + open, w, h, shape);
             }
             if (step[0] == 2) {
-                fill(0xFFFFF3DC);
+                fill(hue.pale);
                 c.drawRect(.05f * w, .496f * h, .95f * w, .504f * h, shape);
             }
             break;

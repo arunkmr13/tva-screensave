@@ -60,6 +60,10 @@ final class Config {
         {new Text(.27f, .36f, .3f), new Text(.27f, .58f, .06f), new Text(.76f, .42f, .24f), new Text(.76f, .58f, .06f)},
     };
     int dim = 0;
+    /** The colours of the live display. */
+    static final String AMBER = "amber";
+    static final String ICE = "ice";
+    String colour = AMBER;
     /** Whether the time, date and battery also show over the plug-in picture. */
     boolean plugInText = false;
     /** The user's own mark at the bottom of the live display, or null. */
@@ -131,7 +135,7 @@ final class Config {
                 sides.put(new JSONObject().put("pictures", pics).put("texts", words).putOpt("plugIn", plugIn[s]));
             }
             return new JSONObject().put("sides", sides).put("dim", dim).put("plugInText", plugInText).put("live", live).putOpt("mark", mark)
-                .put("guests", new JSONArray(guests)).put("welcome", welcome).put("lines", lines).put("restAfter", restAfter).put("restDim", restDim)
+                .put("guests", new JSONArray(guests)).put("welcome", welcome).put("lines", lines).put("restAfter", restAfter).put("restDim", restDim).put("colour", colour)
                 .put("memos", memos).put("memoText", memoText).toString();
         } catch (JSONException e) {
             throw new IllegalStateException(e);
@@ -154,6 +158,7 @@ final class Config {
             c.welcome = root.optString("welcome", "");
             c.restAfter = root.optInt("restAfter", 0);
             c.restDim = root.optBoolean("restDim", false);
+            c.colour = root.optString("colour", AMBER);
             c.lines = root.optString("lines", "");
             c.memos = root.optBoolean("memos", true);
             c.memoText = root.optBoolean("memoText", true);
