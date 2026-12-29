@@ -195,6 +195,9 @@ final class LiveView extends View implements MemoService.Watcher {
         WindowManager.LayoutParams p = window.getAttributes();
         p.screenBrightness = on ? .01f : WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
         window.setAttributes(p);
+        // An activity passes the change on to the screen by itself. A screen saver doesn't.
+        View all = window.getDecorView();
+        if (all.isAttachedToWindow()) window.getWindowManager().updateViewLayout(all, p);
     }
 
     /** Plays the plug-in moment from the start. */
