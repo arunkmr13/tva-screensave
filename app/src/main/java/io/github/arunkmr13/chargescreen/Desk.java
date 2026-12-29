@@ -26,6 +26,9 @@ import java.util.List;
 final class Desk {
     static final long WARM_UP = 1300;
     static final int LAMPS = 96;
+    /** The size of the main lamps, which sit in the middle of each side and corner, and of the ones between. */
+    static final float MAIN_LAMP = .01f;
+    static final float LAMP = .0042f;
 
     private static final int BACK = 0xFF0F0804;
     private static final int TEXT = 0xFFFFB454;
@@ -397,7 +400,7 @@ final class Desk {
         lamps = lampPlaces(w, h, in, s.corner);
         // No lamp is cut in half by the camera, wherever it is.
         for (int i = 0; s.camera != null && i < LAMPS; i++) {
-            if (hits(s.camera, lamps[2 * i], lamps[2 * i + 1], min * .01f)) lamps[2 * i] = -min;
+            if (hits(s.camera, lamps[2 * i], lamps[2 * i + 1], min * MAIN_LAMP)) lamps[2 * i] = -min;
         }
     }
 
@@ -467,11 +470,12 @@ final class Desk {
             boolean large = step == 0 || step == LAMPS / 4 || step == lampsBefore;
             boolean on = i < lit;
             if (s.rest && !(on && large)) continue;
-            float r = min * (large ? .0065f : .0042f);
+            float r = min * (large ? MAIN_LAMP : LAMP);
             shape.setColor(on ? plain : LINE & 0xFFFFFF | 0x60000000);
             if (on && i == light) {
                 shape.setColor(big);
-                r *= 1.35f;
+                // A main lamp has little room to grow beside the camera.
+                r *= large ? 1.1f : 1.35f;
             }
             c.drawCircle(lamps[2 * i], lamps[2 * i + 1], r, shape);
         }

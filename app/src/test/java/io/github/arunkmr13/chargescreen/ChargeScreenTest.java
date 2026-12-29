@@ -409,6 +409,31 @@ public class ChargeScreenTest {
     }
 
     @Test
+    public void mainLampsStandOut() throws Exception {
+        RuntimeEnvironment.getApplication().sendStickyBroadcast(battery(64, BatteryManager.BATTERY_STATUS_CHARGING));
+        Activity p = Robolectric.buildActivity(PreviewActivity.class).setup().get();
+        settle(6000);
+        Bitmap b = draw(p);
+        float in = Math.min(b.getWidth(), b.getHeight()) * .026f;
+        float[] at = Desk.lampPlaces(b.getWidth(), b.getHeight(), in, 0);
+        int main = lit(b, at[0], at[1]);
+        int other = lit(b, at[2], at[3]);
+        assertTrue("both are lit", other > 0);
+        assertTrue("main " + main + ", other " + other, main > 3 * other);
+    }
+
+    static int lit(Bitmap b, float x, float y) {
+        int reach = Math.round(Math.min(b.getWidth(), b.getHeight()) * .018f);
+        int n = 0;
+        for (int i = -reach; i <= reach; i++) for (int j = -reach; j <= reach; j++) {
+            int px = Math.round(x) + i;
+            int py = Math.round(y) + j;
+            if (py >= 0 && Color.red(b.getPixel(px, py)) > 150) n++;
+        }
+        return n;
+    }
+
+    @Test
     public void lampsKeepClearOfTheCamera() {
         android.graphics.Path hole = new android.graphics.Path();
         // The Pixel 10's camera is just below the lamps.
