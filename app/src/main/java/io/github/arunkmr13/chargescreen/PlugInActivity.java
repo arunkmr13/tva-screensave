@@ -40,7 +40,7 @@ public final class PlugInActivity extends PreviewActivity {
     @Override
     protected void onStop() {
         super.onStop();
-        if (seen) finish();
+        if (seen && !isChangingConfigurations()) finish();
     }
 
     @Override
