@@ -9,7 +9,7 @@
 [![Build](https://github.com/arunkmr13/tva-screensave/actions/workflows/build.yml/badge.svg)](https://github.com/arunkmr13/tva-screensave/actions/workflows/build.yml)
 ![Android 13+](https://img.shields.io/badge/Android-13%2B-3DDC84?logo=android&logoColor=white)
 ![Java, no libraries](https://img.shields.io/badge/Java-no%20libraries-a8621f)
-![Version 0.12.0](https://img.shields.io/badge/version-0.12.0-ffb454)
+![Version 0.13.0](https://img.shields.io/badge/version-0.13.0-ffb454)
 
 [Features](#features) · [Colours](#colours) · [Build and install](#build-and-install) · [Make it yours](#make-it-yours) · [Design notes](docs/architecture.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md)
 
@@ -17,7 +17,7 @@
 
 </div>
 
-> **Status: version 0.12.0, 29 December 2026.** Runs on a Pixel 10 and a Motorola G32. On the phone, the app is called **Night Desk**.
+> **Status: version 0.13.0, 29 December 2026.** Runs on a Pixel 10 and a Motorola G32. On the phone, the app is called **Night Desk**.
 
 ## Features
 
@@ -71,6 +71,7 @@ Everything here is optional, and set in the app. No artwork, mark or lines are i
 | **Mark** | A PNG with a clear background, shown at the bottom in the colour of the display |
 | **Lines** | Short texts that take turns by the hour |
 | **Guests** | Pictures that take turns to visit for 9 seconds with a welcome, and bring your notifications |
+| **Start as soon as I plug in** | Android itself waits until the screen times out. This needs notification access and permission to display over other apps |
 | **Rest by day after** | Brings on rest mode during the day too |
 | **Turn the screen down while resting** | For LCD screens, which glow even where the picture is black |
 | **Use my own pictures** | Shows your images or videos in place of the charging screen. See [the guide](docs/own-pictures.md) |
@@ -78,6 +79,7 @@ Everything here is optional, and set in the app. No artwork, mark or lines are i
 ## Privacy
 
 - The app has no internet permission.
+- It asks to display over other apps only for starting when you plug in, and never draws over them.
 - It reads notifications only if you allow it, and never saves them. Silent ones and those held back by Do Not Disturb are left out.
 - While the phone is locked, private messages follow your lock screen's setting.
 
@@ -87,6 +89,7 @@ Everything here is optional, and set in the app. No artwork, mark or lines are i
 - The power shown is what goes into the battery, which is less than the charger gives.
 - The picture drifts slightly to protect the screen.
 - A touch closes the screen saver.
+- If you turn the screen off with the power button, Android doesn't start the screen saver.
 
 ## Project files
 

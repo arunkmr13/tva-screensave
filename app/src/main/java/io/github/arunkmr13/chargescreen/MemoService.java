@@ -14,7 +14,7 @@ import java.util.Map;
 
 /**
  * Hands new notifications to the live display while it is showing. It runs only when the user has allowed notification
- * access. Nothing is saved, and the app has no internet permission.
+ * access. Nothing is saved, and the app has no internet permission. It also holds PlugIn.
  */
 public final class MemoService extends NotificationListenerService {
     /** What the live display shows of one notification. The title and text are empty when they have to stay private. */
@@ -50,6 +50,20 @@ public final class MemoService extends NotificationListenerService {
     /** Stops only if this watcher is still the current one. */
     static void unwatch(Watcher w) {
         if (watcher == w) watcher = null;
+    }
+
+    private final PlugIn plugIn = new PlugIn();
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        plugIn.register(this);
+    }
+
+    @Override
+    public void onDestroy() {
+        plugIn.unregister(this);
+        super.onDestroy();
     }
 
     @Override

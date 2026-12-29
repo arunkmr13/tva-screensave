@@ -188,6 +188,14 @@ public final class SettingsActivity extends Activity {
         }
     }
 
+    private void openOverlay() {
+        try {
+            startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", getPackageName(), null)));
+        } catch (RuntimeException e) {
+            toast("Open Settings and search for Display over other apps.");
+        }
+    }
+
     /** The access button goes away once access is allowed. */
     @Override
     protected void onRestart() {
@@ -222,6 +230,20 @@ public final class SettingsActivity extends Activity {
         }
         mark.addView(toggle("Show new notifications", config.memos, on -> config.memos = on));
         mark.addView(toggle("Show who they're from and what they say", config.memoText, on -> config.memoText = on));
+        mark.addView(heading("Plugging in"));
+        mark.addView(toggle("Start as soon as I plug in", config.onPlugIn, on -> {
+            config.onPlugIn = on;
+            // After the switch has finished moving.
+            mark.post(this::fill);
+        }));
+        mark.addView(note("Android itself waits until the screen times out. Choose this app as the screen saver first. It never starts over a call, and a touch closes it."));
+        if (config.onPlugIn && !MemoService.allowed(this)) {
+            mark.addView(note("This also needs notification access, because Android tells only running apps about the charger."));
+        }
+        if (config.onPlugIn && !Settings.canDrawOverlays(this)) {
+            mark.addView(note("Android asks you to let the app display over other apps, so that it can start by itself."));
+            mark.addView(button("Allow display over other apps", this::openOverlay));
+        }
         mark.addView(heading("Rest mode"));
         mark.addView(note("A black screen with only the outlined time, the battery level and a few dim lamps. It always comes on at night, from 11 pm to 6 am, and a minute after the battery is full. It can also come on while charging by day."));
         mark.addView(slider("Rest by day after, 0 for never", 0, 30, config.restAfter, " min", v -> {

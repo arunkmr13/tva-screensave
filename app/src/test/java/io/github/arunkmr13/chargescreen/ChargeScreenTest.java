@@ -452,6 +452,37 @@ public class ChargeScreenTest {
     }
 
     @Test
+    public void startsOnPluggingInWhenChosenAndAllowed() throws Exception {
+        android.app.Application app = RuntimeEnvironment.getApplication();
+        org.robolectric.shadows.ShadowApplication shadow = Shadows.shadowOf(app);
+        Config c = new Config();
+        assertFalse(c.onPlugIn);
+        c.onPlugIn = true;
+        assertTrue(Config.fromJson(c.toJson()).onPlugIn);
+        app.sendStickyBroadcast(battery(64, BatteryManager.BATTERY_STATUS_CHARGING).putExtra(BatteryManager.EXTRA_PLUGGED, 1));
+        PlugIn.start(app);
+        assertNull("not chosen", shadow.getNextStartedActivity());
+        c.save(app);
+        PlugIn.start(app);
+        assertNull("not allowed", shadow.getNextStartedActivity());
+        org.robolectric.shadows.ShadowSettings.setCanDrawOverlays(true);
+        android.media.AudioManager audio = app.getSystemService(android.media.AudioManager.class);
+        audio.setMode(android.media.AudioManager.MODE_IN_CALL);
+        PlugIn.start(app);
+        assertNull("in a call", shadow.getNextStartedActivity());
+        audio.setMode(android.media.AudioManager.MODE_NORMAL);
+        PlugIn plug = new PlugIn();
+        plug.register(app);
+        app.sendBroadcast(new Intent(Intent.ACTION_POWER_CONNECTED));
+        settle(PlugIn.WAIT + 500);
+        assertEquals("com.android.systemui.Somnambulator", shadow.getNextStartedActivity().getComponent().getClassName());
+        plug.unregister(app);
+        app.sendStickyBroadcast(battery(64, BatteryManager.BATTERY_STATUS_DISCHARGING).putExtra(BatteryManager.EXTRA_PLUGGED, 0));
+        PlugIn.start(app);
+        assertNull("unplugged again", shadow.getNextStartedActivity());
+    }
+
+    @Test
     public void mainLampsStandOut() throws Exception {
         RuntimeEnvironment.getApplication().sendStickyBroadcast(battery(64, BatteryManager.BATTERY_STATUS_CHARGING));
         Activity p = Robolectric.buildActivity(PreviewActivity.class).setup().get();

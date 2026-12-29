@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.0 (29 December 2026)
+- Added an option to start as soon as you plug in. It needs notification access and permission to display over other apps
+
 ## 0.12.0 (29 December 2026)
 - Added ice blue as a second colour. Guest pictures keep their own colours
 

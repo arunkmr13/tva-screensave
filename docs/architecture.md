@@ -12,6 +12,7 @@ app/src/main/java/io/github/arunkmr13/chargescreen/
   LiveView.java           reads the clock and battery, and times each moment
   Desk.java               draws the live display: layouts, colours, lamps, reels, stamps
   MemoService.java        hands over new notifications, only if allowed
+  PlugIn.java             starts the screen saver on plugging in, if chosen
   Config.java             everything the user has chosen
   SettingsActivity.java   the settings page
   PreviewActivity.java    the screen saver, full screen, from the settings page

@@ -5,6 +5,8 @@ import android.view.WindowManager;
 
 /** The screen saver itself. A touch closes it, as with Android's own. */
 public final class ChargeDream extends DreamService {
+    /** Whether the screen saver is on the screen now. */
+    static boolean showing;
     private ScreenView pictures;
     private LiveView live;
 
@@ -30,7 +32,14 @@ public final class ChargeDream extends DreamService {
     @Override
     public void onDreamingStarted() {
         super.onDreamingStarted();
+        showing = true;
         if (live != null) live.begin();
         if (pictures != null) pictures.showPlugIn();
+    }
+
+    @Override
+    public void onDreamingStopped() {
+        showing = false;
+        super.onDreamingStopped();
     }
 }

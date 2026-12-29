@@ -78,6 +78,8 @@ final class Config {
     int restAfter = 0;
     /** Turns the backlight down while resting. LCD screens glow even where the picture is black. */
     boolean restDim = false;
+    /** Starts the screen saver as soon as the phone is plugged in. */
+    boolean onPlugIn = false;
     /** Lines that take turns by the hour, one to a row. */
     String lines = "";
     /** The built-in live display, or else the user's own pictures. */
@@ -135,7 +137,7 @@ final class Config {
                 sides.put(new JSONObject().put("pictures", pics).put("texts", words).putOpt("plugIn", plugIn[s]));
             }
             return new JSONObject().put("sides", sides).put("dim", dim).put("plugInText", plugInText).put("live", live).putOpt("mark", mark)
-                .put("guests", new JSONArray(guests)).put("welcome", welcome).put("lines", lines).put("restAfter", restAfter).put("restDim", restDim).put("colour", colour)
+                .put("guests", new JSONArray(guests)).put("welcome", welcome).put("lines", lines).put("restAfter", restAfter).put("restDim", restDim).put("colour", colour).put("onPlugIn", onPlugIn)
                 .put("memos", memos).put("memoText", memoText).toString();
         } catch (JSONException e) {
             throw new IllegalStateException(e);
@@ -158,6 +160,7 @@ final class Config {
             c.welcome = root.optString("welcome", "");
             c.restAfter = root.optInt("restAfter", 0);
             c.restDim = root.optBoolean("restDim", false);
+            c.onPlugIn = root.optBoolean("onPlugIn", false);
             c.colour = root.optString("colour", AMBER);
             c.lines = root.optString("lines", "");
             c.memos = root.optBoolean("memos", true);
