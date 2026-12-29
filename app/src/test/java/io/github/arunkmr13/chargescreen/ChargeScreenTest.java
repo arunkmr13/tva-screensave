@@ -431,6 +431,7 @@ public class ChargeScreenTest {
         c.save(app);
         RuntimeEnvironment.getApplication().sendStickyBroadcast(battery(100, BatteryManager.BATTERY_STATUS_FULL));
         Activity p = Robolectric.buildActivity(PreviewActivity.class).setup().get();
+        settle(5000);
         draw(p);
         assertTrue("bright at first", p.getWindow().getAttributes().screenBrightness < 0);
         settle(70000);
@@ -447,7 +448,7 @@ public class ChargeScreenTest {
         settle(5000);
         assertTrue(hasOther(draw(p), Color.BLACK));
         snap(p, "live-android-13");
-        android.graphics.drawable.Drawable icon = p.getPackageManager().getApplicationIcon(p.getPackageName());
+        android.graphics.drawable.Drawable icon = p.getDrawable(R.mipmap.icon);
         assertTrue("an adaptive icon", icon instanceof android.graphics.drawable.AdaptiveIconDrawable);
         Bitmap b = Bitmap.createBitmap(432, 432, Bitmap.Config.ARGB_8888);
         icon.setBounds(0, 0, 432, 432);
