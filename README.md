@@ -1,23 +1,29 @@
 <div align="center">
 
-<img src="docs/images/icon.png" width="112" alt="App icon: a dark cassette on amber">
+<img src="docs/images/hero.webp" alt="Night Desk on three phones: charging in ice blue, charging in amber, and in rest mode">
 
-# tva-screensave
+# <img src="docs/images/icon.png" width="44" align="top" alt=""> tva-screensave
 
-**A retro-terminal charging screen for Android, for phones on the night shift.**
+**Night Desk: a retro-terminal charging screen for Android, for phones on the night shift.**
 
 [![Build](https://github.com/arunkmr13/tva-screensave/actions/workflows/build.yml/badge.svg)](https://github.com/arunkmr13/tva-screensave/actions/workflows/build.yml)
 ![Android 13+](https://img.shields.io/badge/Android-13%2B-3DDC84?logo=android&logoColor=white)
 ![Java, no libraries](https://img.shields.io/badge/Java-no%20libraries-a8621f)
 ![Version 0.14.0](https://img.shields.io/badge/version-0.14.0-ffb454)
 
-[Features](#features) · [Colours](#colours) · [Build and install](#build-and-install) · [Make it yours](#make-it-yours) · [Design notes](docs/architecture.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md)
-
-<img src="docs/images/hero.png" alt="The charging screen on three phones: in ice blue, in amber, and resting on black">
+[Screenshots](#screenshots) · [Features](#features) · [Build and install](#build-and-install) · [Make it yours](#make-it-yours) · [Design notes](docs/architecture.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md)
 
 </div>
 
-> **Status: version 0.14.0, 29 December 2026.** Runs on a Pixel 10 and a Motorola G32. On the phone, the app is called **Night Desk**.
+> **Version 0.14.0.** Runs on a Pixel 10 and a Motorola G32.
+
+## Screenshots
+
+<div align="center"><img src="docs/images/screens.webp" alt="Four screens: charging, the approved stamp in ice blue, the return to duty stamp at 100%, and rest mode"></div>
+
+<div align="center"><img src="docs/images/more.webp" alt="The hour filed stamp, the low battery alert, and the sideways layout"></div>
+
+The picture at the top and the first row are screenshots from the two phones, placed in drawn frames and cropped above the owner's own lines and mark. The second row is drawn from the design demo with sample values, so small details may differ on a phone.
 
 ## Features
 
@@ -34,22 +40,13 @@
 | **Rest mode** | Outlined numbers on black at night, and a minute after the battery is full |
 | **Low battery alert** | Everything turns red at 15% or below |
 | **Both ways up** | Its own layout for upright and sideways |
-
-<div align="center"><img src="docs/images/states.png" alt="The approved, hour filed and return to duty stamps, and the low battery alert"></div>
-
-## Colours
-
-Amber is the default. Turn on **Ice blue instead of amber** in the app to change everything except your guest pictures, which keep their own colours.
-
-<div align="center"><img src="docs/images/colours.png" alt="The sideways layout in amber and in ice blue"></div>
-
-Pictures are drawn from the design demo with sample values, so small details may differ on a phone.
+| **Two colours** | Amber, or ice blue |
 
 ## Build and install
 
 You need Android Studio, and a phone with Android 13 or later connected with USB or Wi-Fi debugging.
 
-```
+```bash
 git clone https://github.com/arunkmr13/tva-screensave.git
 cd tva-screensave
 ./gradlew :app:installDebug
@@ -68,6 +65,7 @@ Everything here is optional, and set in the app. No artwork, mark or lines are i
 
 | Setting | What it does |
 |---|---|
+| **Ice blue instead of amber** | Changes everything except your guest pictures, which keep their own colours |
 | **Mark** | A PNG with a clear background, shown at the bottom in the colour of the display, or in its own colours |
 | **Lines** | Short texts that take turns by the hour |
 | **Guests** | Pictures that take turns to visit for 9 seconds with a welcome, and bring your notifications |
