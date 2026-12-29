@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Only for starting by itself when the phone is plugged in. Nothing is ever drawn over other apps. -->
+    <!-- Only for opening by itself when the phone is plugged in, if the user turns that on. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <application
@@ -25,6 +25,15 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false"
             android:screenOrientation="fullSensor" />
+
+        <activity
+            android:name=".PlugInActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:screenOrientation="fullUser"
+            android:taskAffinity="" />
 
         <service
             android:name=".ChargeDream"

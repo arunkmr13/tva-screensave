@@ -236,7 +236,7 @@ public final class SettingsActivity extends Activity {
             // After the switch has finished moving.
             mark.post(this::fill);
         }));
-        mark.addView(note("Android itself waits until the screen times out. Choose this app as the screen saver first. It never starts over a call, and a touch closes it."));
+        mark.addView(note("Android itself waits until the screen times out. This opens the charging screen right away, over the lock screen too. It never opens over a call. A touch or the power button closes it."));
         if (config.onPlugIn && !MemoService.allowed(this)) {
             mark.addView(note("This also needs notification access, because Android tells only running apps about the charger."));
         }

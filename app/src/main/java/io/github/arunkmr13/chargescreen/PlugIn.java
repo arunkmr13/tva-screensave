@@ -11,7 +11,7 @@ import android.os.Looper;
 import android.provider.Settings;
 
 /**
- * Starts the screen saver as soon as the phone is plugged in, where Android would wait for the screen to time out.
+ * Shows the charging screen as soon as the phone is plugged in, where Android would wait for the screen to time out.
  * Android tells only running apps about the charger, so MemoService holds this. Android also lets an app open something
  * from the background only if it may display over other apps.
  */
@@ -37,19 +37,14 @@ final class PlugIn extends BroadcastReceiver {
         main.postDelayed(() -> start(context), WAIT);
     }
 
-    /** Opens the part of Android that starts the chosen screen saver, unless there is a reason not to. */
+    /** Opens the charging screen, unless there is a reason not to. */
     static void start(Context context) {
-        if (!Config.load(context).onPlugIn || !Settings.canDrawOverlays(context) || ChargeDream.showing) return;
+        if (!Config.load(context).onPlugIn || !Settings.canDrawOverlays(context) || ChargeDream.showing || PlugInActivity.showing) return;
         Intent battery = context.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         if (battery == null || battery.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) == 0) return;
         // Never over a call, or while the phone rings.
         if (context.getSystemService(AudioManager.class).getMode() != AudioManager.MODE_NORMAL) return;
-        try {
-            context.startActivity(new Intent(Intent.ACTION_MAIN)
-                .setClassName("com.android.systemui", "com.android.systemui.Somnambulator")
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION));
-        } catch (RuntimeException e) {
-            // This phone doesn't have it, so the screen saver starts when the screen times out.
-        }
+        context.startActivity(new Intent(context, PlugInActivity.class)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION));
     }
 }
