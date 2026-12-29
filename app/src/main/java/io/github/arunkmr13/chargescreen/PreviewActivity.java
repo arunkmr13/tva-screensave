@@ -1,6 +1,8 @@
 package io.github.arunkmr13.chargescreen;
 
 import android.app.Activity;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowInsets;
@@ -15,6 +17,9 @@ public class PreviewActivity extends Activity {
         WindowManager.LayoutParams p = getWindow().getAttributes();
         p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
         getWindow().setAttributes(p);
+        // The picture fills the whole screen, also beside the camera.
+        getWindow().setDecorFitsSystemWindows(false);
+        getWindow().setBackgroundDrawable(new ColorDrawable(Color.BLACK));
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         Config config = Config.load(this);
         ScreenView pictures = config.live ? null : new ScreenView(this, config);
