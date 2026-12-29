@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.0 (29 December 2026)
+- The mark at the bottom can keep its own colours
+
 ## 0.13.2 (29 December 2026)
 - Added an option to start as soon as you plug in. It needs notification access and permission to display over other apps
 - The preview fills the whole screen, also beside the camera

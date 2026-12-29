@@ -128,8 +128,10 @@ final class Desk {
         float level;
         boolean full;
         boolean low;
-        /** The user's own mark, or null. Only its shape is used: it takes the display's colour. */
+        /** The user's own mark, or null. It takes the display's colour, unless it keeps its own. */
         Bitmap mark;
+        /** Whether the mark keeps its own colours, dimmed while resting. */
+        boolean markOwn;
         /** The user's own picture that visits after plugging in, or null. It keeps its own colours. */
         Bitmap guest;
         /** Only outlined numbers and a few dim lamps, for the night and once full. */
@@ -190,7 +192,7 @@ final class Desk {
             words(c, w, h, at.clock, s.clock, hue.restBig, outline);
             words(c, w, h, at.level, level, hue.restBig, outline);
             words(c, w, h, at.left, s.left, hue.restText, solid);
-            mark(c, w, h, at.mark, s.mark, hue.restMark);
+            mark(c, w, h, at.mark, s, hue.restMark);
             c.restore();
             return;
         }
@@ -215,7 +217,7 @@ final class Desk {
             rows = fit(fitted, 38);
         }
         lines(c, w, h, at.words, rows, plain, Integer.MAX_VALUE);
-        mark(c, w, h, at.mark, s.mark, line);
+        mark(c, w, h, at.mark, s, line);
         reels(c, w, h, at.reels, s, plain, big, line);
         c.restore();
     }
@@ -227,11 +229,13 @@ final class Desk {
         c.drawText(s, at[0] * w, at[1] * h - (text.ascent() + text.descent()) / 2, text);
     }
 
-    private void mark(Canvas c, int w, int h, float[] at, Bitmap mark, int color) {
-        if (mark == null) return;
-        picture.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
-        picture(c, w, h, at, mark);
+    private void mark(Canvas c, int w, int h, float[] at, State s, int color) {
+        if (s.mark == null) return;
+        if (!s.markOwn) picture.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+        else if (s.rest) picture.setAlpha(115);
+        picture(c, w, h, at, s.mark);
         picture.setColorFilter(null);
+        picture.setAlpha(255);
     }
 
     /** A box, with two labels set into the top border. */

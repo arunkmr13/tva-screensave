@@ -9,7 +9,7 @@
 [![Build](https://github.com/arunkmr13/tva-screensave/actions/workflows/build.yml/badge.svg)](https://github.com/arunkmr13/tva-screensave/actions/workflows/build.yml)
 ![Android 13+](https://img.shields.io/badge/Android-13%2B-3DDC84?logo=android&logoColor=white)
 ![Java, no libraries](https://img.shields.io/badge/Java-no%20libraries-a8621f)
-![Version 0.13.2](https://img.shields.io/badge/version-0.13.2-ffb454)
+![Version 0.14.0](https://img.shields.io/badge/version-0.14.0-ffb454)
 
 [Features](#features) · [Colours](#colours) · [Build and install](#build-and-install) · [Make it yours](#make-it-yours) · [Design notes](docs/architecture.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md)
 
@@ -17,7 +17,7 @@
 
 </div>
 
-> **Status: version 0.13.2, 29 December 2026.** Runs on a Pixel 10 and a Motorola G32. On the phone, the app is called **Night Desk**.
+> **Status: version 0.14.0, 29 December 2026.** Runs on a Pixel 10 and a Motorola G32. On the phone, the app is called **Night Desk**.
 
 ## Features
 
@@ -68,7 +68,7 @@ Everything here is optional, and set in the app. No artwork, mark or lines are i
 
 | Setting | What it does |
 |---|---|
-| **Mark** | A PNG with a clear background, shown at the bottom in the colour of the display |
+| **Mark** | A PNG with a clear background, shown at the bottom in the colour of the display, or in its own colours |
 | **Lines** | Short texts that take turns by the hour |
 | **Guests** | Pictures that take turns to visit for 9 seconds with a welcome, and bring your notifications |
 | **Start as soon as I plug in** | Android itself waits until the screen times out. This needs notification access and permission to display over other apps |

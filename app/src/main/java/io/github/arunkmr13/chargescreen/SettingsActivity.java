@@ -221,7 +221,7 @@ public final class SettingsActivity extends Activity {
             config.colour = on ? Config.ICE : Config.AMBER;
             sample.invalidate();
         }));
-        mark.addView(note("Guest pictures keep their own colours, and a low battery is always red."));
+        mark.addView(note("Guest pictures keep their own colours, and so can your mark. A low battery is always red."));
         mark.addView(heading("Notifications"));
         mark.addView(note("A guest brings each new notification for 8 seconds, and the line under the date counts the ones waiting. Silent notifications and those held back by Do Not Disturb are left out. At night only the count shows. While the phone is locked, private messages follow your lock screen's setting."));
         if (!MemoService.allowed(this)) {
@@ -254,7 +254,7 @@ public final class SettingsActivity extends Activity {
         mark.addView(note("For LCD screens, which glow even where the picture is black."));
         mark.addView(heading("Mark at the bottom"));
         if (config.mark == null) {
-            mark.addView(note("Optional. Choose a PNG with a clear background. It takes the colour of the display."));
+            mark.addView(note("Optional. Choose a PNG with a clear background. It takes the colour of the display, or keeps its own."));
             mark.addView(button("Add a mark", () -> pick(MARK)));
         } else {
             mark.addView(imageRow("Mark", config.mark, () -> pick(MARK), () -> {
@@ -263,6 +263,7 @@ public final class SettingsActivity extends Activity {
                 sample.loadPictures();
                 fill();
             }));
+            mark.addView(toggle("Keep the mark's own colours", config.markOwn, on -> config.markOwn = on));
         }
         mark.addView(heading("Lines that change every hour"));
         mark.addView(note("Optional. Write one on each row, and they take turns."));

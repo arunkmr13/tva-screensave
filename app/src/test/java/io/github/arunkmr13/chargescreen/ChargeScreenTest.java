@@ -429,6 +429,17 @@ public class ChargeScreenTest {
             assertEquals("no warm colour left", 0, warm(b));
             assertTrue("something is lit", hasOther(b, b.getPixel(1, 1)));
         }
+        s.mark = Bitmap.createBitmap(300, 100, Bitmap.Config.ARGB_8888);
+        s.mark.eraseColor(0xFFFF8800);
+        for (boolean rest : new boolean[] {false, true}) for (boolean own : new boolean[] {false, true}) {
+            s.rest = rest;
+            s.markOwn = own;
+            Bitmap b = Bitmap.createBitmap(1080, 2400, Bitmap.Config.ARGB_8888);
+            desk.draw(new Canvas(b), 1080, 2400, s);
+            assertEquals("the mark keeps its colours only when asked", own, warm(b) > 1000);
+        }
+        c.markOwn = true;
+        assertTrue(Config.fromJson(c.toJson()).markOwn);
         s.rest = false;
         s.guest = Bitmap.createBitmap(300, 300, Bitmap.Config.ARGB_8888);
         s.guest.eraseColor(0xFFFF8800);

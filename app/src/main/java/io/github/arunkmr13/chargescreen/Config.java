@@ -68,6 +68,8 @@ final class Config {
     boolean plugInText = false;
     /** The user's own mark at the bottom of the live display, or null. */
     String mark;
+    /** Whether the mark keeps its own colours instead of the display's. */
+    boolean markOwn = false;
     /** Pictures that take turns to visit for a moment when the live display starts, and what they say. */
     final List<String> guests = new ArrayList<>();
     String welcome = "";
@@ -137,7 +139,7 @@ final class Config {
                 sides.put(new JSONObject().put("pictures", pics).put("texts", words).putOpt("plugIn", plugIn[s]));
             }
             return new JSONObject().put("sides", sides).put("dim", dim).put("plugInText", plugInText).put("live", live).putOpt("mark", mark)
-                .put("guests", new JSONArray(guests)).put("welcome", welcome).put("lines", lines).put("restAfter", restAfter).put("restDim", restDim).put("colour", colour).put("onPlugIn", onPlugIn)
+                .put("guests", new JSONArray(guests)).put("welcome", welcome).put("lines", lines).put("restAfter", restAfter).put("restDim", restDim).put("colour", colour).put("onPlugIn", onPlugIn).put("markOwn", markOwn)
                 .put("memos", memos).put("memoText", memoText).toString();
         } catch (JSONException e) {
             throw new IllegalStateException(e);
@@ -160,6 +162,7 @@ final class Config {
             c.welcome = root.optString("welcome", "");
             c.restAfter = root.optInt("restAfter", 0);
             c.restDim = root.optBoolean("restDim", false);
+            c.markOwn = root.optBoolean("markOwn", false);
             c.onPlugIn = root.optBoolean("onPlugIn", false);
             c.colour = root.optString("colour", AMBER);
             c.lines = root.optString("lines", "");

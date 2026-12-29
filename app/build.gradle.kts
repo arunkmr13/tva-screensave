@@ -12,8 +12,8 @@ android {
         applicationId = "io.github.arunkmr13.chargescreen"
         minSdk = 33
         targetSdk = 36
-        versionCode = 19
-        versionName = "0.13.2"
+        versionCode = 20
+        versionName = "0.14.0"
     }
 
     compileOptions {
